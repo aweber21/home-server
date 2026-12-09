@@ -6,6 +6,10 @@
       proxmoxNode: pve01
       proxmoxVMID: 101
       proxmoxType: qemu
+  - Hermes:
+      icon: sh-hermes-agent.svg
+      description: AI Agent
+      href: http://10.0.0.150:9120
 
 - Security:
   - Frigate:
