@@ -10,6 +10,9 @@
       icon: sh-hermes-agent.svg
       description: AI Agent
       href: http://10.0.0.150:9120
+      proxmoxNode: pve01
+      proxmoxVMID: 150
+      proxmoxType: lxc
 
 - Security:
   - Frigate:
