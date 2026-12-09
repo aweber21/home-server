@@ -84,7 +84,7 @@ plugins:
 model:
   # Default model to use (can be overridden with --model flag)
   # Both "default" and "model" work as the key name here.
-  default: "upstage/solar-mini-4-5:free"
+  default: "nvidia/nemotron-3.5-lightning:free"
 
   # Inference provider selection:
   #   "auto"         - Auto-detect from credentials (default)
@@ -116,11 +116,12 @@ model:
   #   It works with both no-auth and auth-enabled server modes.
   #
   # Can also be overridden for a single invocation with the --provider flag.
-  provider: "nous"
+  provider: "openrouter"
 
   # API configuration (falls back to OPENROUTER_API_KEY env var)
   # api_key: "your-key-here"  # Uncomment to set here instead of .env
-  base_url: "https://inference-api.nousresearch.com/v1"
+  base_url: "https://openrouter.ai/api/v1"
+  api_mode: chat_completions
 
   # Stream API responses from the provider (default: true). The agent core
   # prefers streaming for every turn — subagents included — for liveness
@@ -2439,6 +2440,17 @@ telemetry:
     enabled: false
     send: false
     offer_version: 2
+image_gen:
+  provider: openai-codex
+  model: gpt-image-2-medium
+webapp:
+  enabled: true
+  host: 0.0.0.0
+  port: 9120
+dashboard:
+  basic_auth:
+    username: HERMES_DASHBOARD_BASIC_AUTH_USERNAME
+    password: HERMES_DASHBOARD_BASIC_AUTH_PASSWORD
 
 
 # =============================================================================
