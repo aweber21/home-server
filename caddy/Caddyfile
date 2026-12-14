@@ -1,26 +1,88 @@
-# The Caddyfile is an easy way to configure your Caddy web server.
-#
-# Unless the file starts with a global options block, the first
-# uncommented line is always the address of your site.
-#
-# To use your own domain name (with automatic HTTPS), first make
-# sure your domain's A/AAAA DNS records are properly pointed to
-# this machine's public IP, then replace ":80" below with your
-# domain name.
-
-:80 {
-	# Set this path to your site's directory.
-	root * /usr/share/caddy
-
-	# Enable the static file server.
-	file_server
-
-	# Another common task is to set up a reverse proxy:
-	# reverse_proxy localhost:8080
-
-	# Or serve a PHP site through php-fpm:
-	# php_fastcgi localhost:9000
+# Xfinity Gateway
+10.0.0.250:1001 {
+	tls internal
+	reverse_proxy http://10.0.0.1
 }
 
-# Refer to the Caddy docs for more information:
-# https://caddyserver.com/docs/caddyfile
+# Proxmox VE (pve01)
+10.0.0.250:1045 {
+	tls internal
+	reverse_proxy https://10.0.0.45:8006 {
+		transport http {
+			tls_insecure_skip_verify
+		}
+	}
+}
+
+# Proxmox VE (pve02)
+10.0.0.250:2045 {
+	tls internal
+	reverse_proxy https://10.0.1.45:8006 {
+		transport http {
+			tls_insecure_skip_verify
+		}
+	}
+}
+
+# Proxmox Backup Server (pbs01)
+10.0.0.250:1021 {
+	tls internal
+	reverse_proxy https://10.0.0.21:8007 {
+		transport http {
+			tls_insecure_skip_verify
+		}
+	}
+}
+
+# TrueNAS
+10.0.0.250:1100 {
+	tls internal
+	reverse_proxy https://10.0.0.100 {
+		header_up Host 10.0.0.100
+		header_down Location https://10.0.0.100 https://10.0.0.250:1100
+		transport http {
+			tls_insecure_skip_verify
+		}
+	}
+}
+
+# Home Assistant
+10.0.0.250:1101 {
+	tls internal
+	reverse_proxy http://10.0.0.101
+}
+
+# Gitea
+10.0.0.250:1102 {
+	tls internal
+	reverse_proxy http://10.0.0.102:3000
+}
+
+# Yuvomi
+10.0.0.250:1125 {
+	tls internal
+	reverse_proxy http://10.0.0.125:3000
+}
+
+# Hermes
+10.0.0.250:1150 {
+	tls internal
+	reverse_proxy http://10.0.0.150:9120
+}
+
+# Homepage
+10.0.0.250:1136 {
+	tls internal
+	reverse_proxy http://10.0.0.136:3001
+}
+
+# Frigate
+10.0.0.250:2100 {
+	tls internal
+	reverse_proxy https://10.0.1.100:8971 {
+		transport http {
+			tls_insecure_skip_verify
+		}
+	}
+}
+
