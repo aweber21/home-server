@@ -2,14 +2,14 @@
   - Home Assistant:
       icon: home-assistant.svg
       description: Home Automation
-      href: http://10.0.0.101
+      href: {{HOMEPAGE_VAR_HOME_ASSISTANT_URL}}
       proxmoxNode: pve01
       proxmoxVMID: 101
       proxmoxType: qemu
   - Hermes:
       icon: sh-hermes-agent.svg
       description: AI Agent
-      href: http://10.0.0.150:9120
+      href: {{HOMEPAGE_VAR_HERMES_URL}}
       proxmoxNode: pve01
       proxmoxVMID: 150
       proxmoxType: lxc
@@ -18,13 +18,13 @@
   - Frigate:
       icon: frigate.svg
       description: Network Video Recorder
-      href: https://10.0.1.100:8971
+      href: {{HOMEPAGE_VAR_FRIGATE_URL}}
       proxmoxNode: pve02
       proxmoxVMID: 100
       proxmoxType: lxc
       widget:
         type: frigate
-        url: https://10.0.1.100:8971
+        url: {{HOMEPAGE_VAR_FRIGATE_URL}}
         username: {{HOMEPAGE_VAR_FRIGATE_USERNAME}}
         password: {{HOMEPAGE_VAR_FRIGATE_PASSWORD}}
         enableRecentEvents: false
@@ -33,13 +33,13 @@
   - TrueNAS:
       icon: truenas.svg
       description: Network Attached Storage
-      href: https://10.0.0.100
+      href: {{HOMEPAGE_VAR_TRUENAS_URL}}
       proxmoxNode: pve01
       proxmoxVMID: 100
       proxmoxType: qemu
       widget:
         type: truenas
-        url: https://10.0.0.100
+        url: {{HOMEPAGE_VAR_TRUENAS_URL}}
         key: {{HOMEPAGE_VAR_TRUENAS_KEY}}
         version: 2
         nasType: scale
@@ -49,13 +49,13 @@
   - Gitea:
       icon: gitea.svg
       description: Git Version Control
-      href: http://10.0.0.102:3000
+      href: {{HOMEPAGE_VAR_GITEA_URL}}
       proxmoxNode: pve01
       proxmoxVMID: 102
       proxmoxType: lxc
       widget:
         type: gitea
-        url: http://10.0.0.102:3000
+        url: {{HOMEPAGE_VAR_GITEA_URL}}
         key: {{HOMEPAGE_VAR_GITEA_KEY}}
 
 - Infrastructure:
@@ -66,30 +66,30 @@
   - Proxmox VE (pve01):
       icon: proxmox.svg
       description: Virtualization Environment
-      href: https://10.0.0.45:8006
+      href: {{HOMEPAGE_VAR_PVE01_URL}}
       widget:
         type: proxmox
-        url: https://10.0.0.45:8006
+        url: {{HOMEPAGE_VAR_PVE01_URL}}
         username: {{HOMEPAGE_VAR_PVE01_TOKEN}}
         password: {{HOMEPAGE_VAR_PVE01_SECRET}}
         node: pve01
   - Proxmox VE (pve02):
       icon: proxmox.svg
       description: Virtualization Environment
-      href: https://10.0.1.45:8006
+      href: {{HOMEPAGE_VAR_PVE02_URL}}
       widget:
         type: proxmox
-        url: https://10.0.1.45:8006
+        url: {{HOMEPAGE_VAR_PVE02_URL}}
         username: {{HOMEPAGE_VAR_PVE02_TOKEN}}
         password: {{HOMEPAGE_VAR_PVE02_SECRET}}
         node: pve02
   - Proxmox Backup Server (pbs01):
       icon: proxmox-backup-server.svg
       description: Backup Server
-      href: https://10.0.0.21:8007
+      href: {{HOMEPAGE_VAR_PBS01_URL}}
       widget:
         type: proxmoxbackupserver
-        url: https://10.0.0.21:8007
+        url: {{HOMEPAGE_VAR_PBS01_URL}}
         username: {{HOMEPAGE_VAR_PBS01_TOKEN}}
         password: {{HOMEPAGE_VAR_PBS01_SECRET}}
   - Tailscale:
