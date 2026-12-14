@@ -1,6 +1,6 @@
 - logo:
     icon: sh-homepage-light.svg
-    href: http://10.0.0.136:3000
+    href: {{HOMEPAGE_VAR_HOMEPAGE_URL}}
     target: _self
 
 - datetime:
