@@ -1,3 +1,12 @@
+# Expose Admin Console
+{
+	admin 0.0.0.0:2019
+}
+10.0.0.250:2020 {
+	tls internal
+	reverse_proxy http://10.0.0.250:2019
+}
+
 # Xfinity Gateway
 10.0.0.250:1001 {
 	tls internal
