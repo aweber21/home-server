@@ -96,3 +96,9 @@
       icon: tailscale.svg
       description: VPN
       href: https://console.tailscale.com/admin/machines
+  - Caddy:
+      icon: caddy.svg
+      description: Reverse Proxy
+      widget:
+        type: caddy
+        url: {{HOMEPAGE_VAR_CADDY_URL}}
