@@ -6,6 +6,10 @@
       proxmoxNode: pve01
       proxmoxVMID: 101
       proxmoxType: qemu
+  - Vaultwarden:
+      icon: vaultwarden.svg
+      description: Password Manager
+      href: {{HOMEPAGE_VAR_VAULTWARDEN_URL}}
   - Hermes:
       icon: sh-hermes-agent.svg
       description: AI Agent
@@ -58,11 +62,27 @@
         url: {{HOMEPAGE_VAR_GITEA_URL}}
         key: {{HOMEPAGE_VAR_GITEA_KEY}}
 
-- Infrastructure:
+- Networking:
   - Xfinity Gateway:
       icon: sh-xfinity-light.svg
       description: Internet Service Provider
       href: http://10.0.0.1
+  - Tailscale:
+      icon: tailscale.svg
+      description: VPN
+      href: https://console.tailscale.com/admin/machines
+  - Caddy:
+      icon: caddy.svg
+      description: Reverse Proxy
+      widget:
+        type: caddy
+        url: {{HOMEPAGE_VAR_CADDY_URL}}
+
+- Infrastructure:
+  - Proxmox Datacenter Manager:
+      icon: proxmox-datacenter-manager.svg
+      description: Datacenter Manger
+      href: {{HOMEPAGE_VAR_PDM_URL}}
   - Proxmox VE (pve01):
       icon: proxmox.svg
       description: Virtualization Environment
@@ -92,17 +112,3 @@
         url: {{HOMEPAGE_VAR_PBS01_URL}}
         username: {{HOMEPAGE_VAR_PBS01_TOKEN}}
         password: {{HOMEPAGE_VAR_PBS01_SECRET}}
-  - Tailscale:
-      icon: tailscale.svg
-      description: VPN
-      href: https://console.tailscale.com/admin/machines
-  - Caddy:
-      icon: caddy.svg
-      description: Reverse Proxy
-      widget:
-        type: caddy
-        url: {{HOMEPAGE_VAR_CADDY_URL}}
-  - Vaultwarden:
-      icon: vaultwarden.svg
-      description: Password Manager
-      href: {{HOMEPAGE_VAR_VAULTWARDEN_URL}}
