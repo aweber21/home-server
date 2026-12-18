@@ -73,6 +73,16 @@
 	reverse_proxy http://10.0.0.104:3000
 }
 
+# Proxmox Datacenter Manager
+10.0.0.250:1105 {
+	tls internal
+	reverse_proxy https://10.0.0.105:8443 {
+		transport http {
+			tls_insecure_skip_verify
+		}
+	}
+}
+
 # Homepage
 10.0.0.250:1136 {
 	tls internal
