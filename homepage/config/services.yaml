@@ -80,7 +80,7 @@
 
 - Infrastructure:
   - Proxmox Datacenter Manager:
-      icon: proxmox-datacenter-manager.svg
+      icon: proxmox.svg
       description: Datacenter Manger
       href: {{HOMEPAGE_VAR_PDM_URL}}
   - Proxmox VE (pve01):
