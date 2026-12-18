@@ -102,3 +102,7 @@
       widget:
         type: caddy
         url: {{HOMEPAGE_VAR_CADDY_URL}}
+  - Vaultwarden:
+      icon: vaultwarden.svg
+      description: Password Manager
+      href: {{HOMEPAGE_VAR_VAULTWARDEN_URL}}
