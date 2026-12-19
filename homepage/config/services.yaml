@@ -1,120 +1,241 @@
-- Home:
-  - Home Assistant:
-      icon: home-assistant.svg
-      description: Home Automation
-      href: {{HOMEPAGE_VAR_HOME_ASSISTANT_URL}}
-      proxmoxNode: pve01
-      proxmoxVMID: 101
-      proxmoxType: qemu
-  - Vaultwarden:
-      icon: vaultwarden.svg
-      description: Password Manager
-      href: {{HOMEPAGE_VAR_VAULTWARDEN_URL}}
-      proxmoxNode: pve01
-      proxmoxVMID: 104
-      proxmoxType: lxc
-  - Hermes:
-      icon: sh-hermes-agent.svg
-      description: AI Agent
-      href: {{HOMEPAGE_VAR_HERMES_URL}}
-      proxmoxNode: pve01
-      proxmoxVMID: 150
-      proxmoxType: lxc
+- HTTPS:
+  - Home:
+    - Home Assistant:
+        icon: home-assistant.svg
+        description: Home Automation
+        href: {{HOMEPAGE_VAR_HOME_ASSISTANT_URL_HTTPS}}
+        proxmoxNode: pve01
+        proxmoxVMID: 101
+        proxmoxType: qemu
+    - Vaultwarden:
+        icon: vaultwarden.svg
+        description: Password Manager
+        href: {{HOMEPAGE_VAR_VAULTWARDEN_URL_HTTPS}}
+        proxmoxNode: pve01
+        proxmoxVMID: 104
+        proxmoxType: lxc
+    - Hermes:
+        icon: sh-hermes-agent.svg
+        description: AI Agent
+        href: {{HOMEPAGE_VAR_HERMES_URL_HTTPS}}
+        proxmoxNode: pve01
+        proxmoxVMID: 150
+        proxmoxType: lxc
+  - Security:
+    - Frigate:
+        icon: frigate.svg
+        description: Network Video Recorder
+        href: {{HOMEPAGE_VAR_FRIGATE_URL_HTTPS}}
+        proxmoxNode: pve02
+        proxmoxVMID: 100
+        proxmoxType: lxc
+        widget:
+          type: frigate
+          url: {{HOMEPAGE_VAR_FRIGATE_URL_HTTPS}}
+          username: {{HOMEPAGE_VAR_FRIGATE_USERNAME}}
+          password: {{HOMEPAGE_VAR_FRIGATE_PASSWORD}}
+          enableRecentEvents: false
 
-- Security:
-  - Frigate:
-      icon: frigate.svg
-      description: Network Video Recorder
-      href: {{HOMEPAGE_VAR_FRIGATE_URL}}
-      proxmoxNode: pve02
-      proxmoxVMID: 100
-      proxmoxType: lxc
-      widget:
-        type: frigate
-        url: {{HOMEPAGE_VAR_FRIGATE_URL}}
-        username: {{HOMEPAGE_VAR_FRIGATE_USERNAME}}
-        password: {{HOMEPAGE_VAR_FRIGATE_PASSWORD}}
-        enableRecentEvents: false
+  - Media:
+    - TrueNAS:
+        icon: truenas.svg
+        description: Network Attached Storage
+        href: {{HOMEPAGE_VAR_TRUENAS_URL_HTTPS}}
+        proxmoxNode: pve01
+        proxmoxVMID: 100
+        proxmoxType: qemu
+        widget:
+          type: truenas
+          url: {{HOMEPAGE_VAR_TRUENAS_URL_HTTPS}}
+          key: {{HOMEPAGE_VAR_TRUENAS_KEY}}
+          version: 2
+          nasType: scale
+          enablePools: true
 
-- Media:
-  - TrueNAS:
-      icon: truenas.svg
-      description: Network Attached Storage
-      href: {{HOMEPAGE_VAR_TRUENAS_URL}}
-      proxmoxNode: pve01
-      proxmoxVMID: 100
-      proxmoxType: qemu
-      widget:
-        type: truenas
-        url: {{HOMEPAGE_VAR_TRUENAS_URL}}
-        key: {{HOMEPAGE_VAR_TRUENAS_KEY}}
-        version: 2
-        nasType: scale
-        enablePools: true
+  - Development:
+    - Gitea:
+        icon: gitea.svg
+        description: Git Version Control
+        href: {{HOMEPAGE_VAR_GITEA_URL_HTTPS}}
+        proxmoxNode: pve01
+        proxmoxVMID: 102
+        proxmoxType: lxc
+        widget:
+          type: gitea
+          url: {{HOMEPAGE_VAR_GITEA_URL_HTTPS}}
+          key: {{HOMEPAGE_VAR_GITEA_KEY}}
 
-- Development:
-  - Gitea:
-      icon: gitea.svg
-      description: Git Version Control
-      href: {{HOMEPAGE_VAR_GITEA_URL}}
-      proxmoxNode: pve01
-      proxmoxVMID: 102
-      proxmoxType: lxc
-      widget:
-        type: gitea
-        url: {{HOMEPAGE_VAR_GITEA_URL}}
-        key: {{HOMEPAGE_VAR_GITEA_KEY}}
+  - Networking:
+    - Xfinity Gateway:
+        icon: sh-xfinity-light.svg
+        description: Internet Service Provider
+        href: {{HOMEPAGE_VAR_XFINITY_URL_HTTPS}}
+    - Tailscale:
+        icon: tailscale.svg
+        description: VPN
+        href: https://console.tailscale.com/admin/machines
+    - Caddy:
+        icon: caddy.svg
+        description: Reverse Proxy
+        proxmoxNode: pve01
+        proxmoxVMID: 250
+        proxmoxType: lxc
+        widget:
+          type: caddy
+          url: {{HOMEPAGE_VAR_CADDY_URL_HTTPS}}
 
-- Networking:
-  - Xfinity Gateway:
-      icon: sh-xfinity-light.svg
-      description: Internet Service Provider
-      href: http://10.0.0.1
-  - Tailscale:
-      icon: tailscale.svg
-      description: VPN
-      href: https://console.tailscale.com/admin/machines
-  - Caddy:
-      icon: caddy.svg
-      description: Reverse Proxy
-      proxmoxNode: pve01
-      proxmoxVMID: 250
-      proxmoxType: lxc
-      widget:
-        type: caddy
-        url: {{HOMEPAGE_VAR_CADDY_URL}}
+  - Infrastructure:
+    - Proxmox Datacenter Manager:
+        icon: proxmox.svg
+        description: Datacenter Manger
+        href: {{HOMEPAGE_VAR_PDM_URL_HTTPS}}
+    - Proxmox VE (pve01):
+        icon: proxmox.svg
+        description: Virtualization Environment
+        href: {{HOMEPAGE_VAR_PVE01_URL_HTTPS}}
+        widget:
+          type: proxmox
+          url: {{HOMEPAGE_VAR_PVE01_URL_HTTPS}}
+          username: {{HOMEPAGE_VAR_PVE01_TOKEN}}
+          password: {{HOMEPAGE_VAR_PVE01_SECRET}}
+          node: pve01
+    - Proxmox VE (pve02):
+        icon: proxmox.svg
+        description: Virtualization Environment
+        href: {{HOMEPAGE_VAR_PVE02_URL_HTTPS}}
+        widget:
+          type: proxmox
+          url: {{HOMEPAGE_VAR_PVE02_URL_HTTPS}}
+          username: {{HOMEPAGE_VAR_PVE02_TOKEN}}
+          password: {{HOMEPAGE_VAR_PVE02_SECRET}}
+          node: pve02
+    - Proxmox Backup Server (pbs01):
+        icon: proxmox-backup-server.svg
+        description: Backup Server
+        href: {{HOMEPAGE_VAR_PBS01_URL_HTTPS}}
+        widget:
+          type: proxmoxbackupserver
+          url: {{HOMEPAGE_VAR_PBS01_URL_HTTPS}}
+          username: {{HOMEPAGE_VAR_PBS01_TOKEN}}
+          password: {{HOMEPAGE_VAR_PBS01_SECRET}}
 
-- Infrastructure:
-  - Proxmox Datacenter Manager:
-      icon: proxmox.svg
-      description: Datacenter Manger
-      href: {{HOMEPAGE_VAR_PDM_URL}}
-  - Proxmox VE (pve01):
-      icon: proxmox.svg
-      description: Virtualization Environment
-      href: {{HOMEPAGE_VAR_PVE01_URL}}
-      widget:
-        type: proxmox
-        url: {{HOMEPAGE_VAR_PVE01_URL}}
-        username: {{HOMEPAGE_VAR_PVE01_TOKEN}}
-        password: {{HOMEPAGE_VAR_PVE01_SECRET}}
-        node: pve01
-  - Proxmox VE (pve02):
-      icon: proxmox.svg
-      description: Virtualization Environment
-      href: {{HOMEPAGE_VAR_PVE02_URL}}
-      widget:
-        type: proxmox
-        url: {{HOMEPAGE_VAR_PVE02_URL}}
-        username: {{HOMEPAGE_VAR_PVE02_TOKEN}}
-        password: {{HOMEPAGE_VAR_PVE02_SECRET}}
-        node: pve02
-  - Proxmox Backup Server (pbs01):
-      icon: proxmox-backup-server.svg
-      description: Backup Server
-      href: {{HOMEPAGE_VAR_PBS01_URL}}
-      widget:
-        type: proxmoxbackupserver
-        url: {{HOMEPAGE_VAR_PBS01_URL}}
-        username: {{HOMEPAGE_VAR_PBS01_TOKEN}}
-        password: {{HOMEPAGE_VAR_PBS01_SECRET}}
+- HTTP:
+  - Home:
+    - Home Assistant:
+        icon: home-assistant.svg
+        description: Home Automation
+        href: {{HOMEPAGE_VAR_HOME_ASSISTANT_URL_HTTP}}
+        proxmoxNode: pve01
+        proxmoxVMID: 101
+        proxmoxType: qemu
+    - Vaultwarden:
+        icon: vaultwarden.svg
+        description: Password Manager
+        href: {{HOMEPAGE_VAR_VAULTWARDEN_URL_HTTP}}
+        proxmoxNode: pve01
+        proxmoxVMID: 104
+        proxmoxType: lxc
+    - Hermes:
+        icon: sh-hermes-agent.svg
+        description: AI Agent
+        href: {{HOMEPAGE_VAR_HERMES_URL_HTTP}}
+        proxmoxNode: pve01
+        proxmoxVMID: 150
+        proxmoxType: lxc
+  - Security:
+    - Frigate:
+        icon: frigate.svg
+        description: Network Video Recorder
+        href: {{HOMEPAGE_VAR_FRIGATE_URL_HTTP}}
+        proxmoxNode: pve02
+        proxmoxVMID: 100
+        proxmoxType: lxc
+        widget:
+          type: frigate
+          url: {{HOMEPAGE_VAR_FRIGATE_URL_HTTP}}
+          username: {{HOMEPAGE_VAR_FRIGATE_USERNAME}}
+          password: {{HOMEPAGE_VAR_FRIGATE_PASSWORD}}
+          enableRecentEvents: false
+
+  - Media:
+    - TrueNAS:
+        icon: truenas.svg
+        description: Network Attached Storage
+        href: {{HOMEPAGE_VAR_TRUENAS_URL_HTTP}}
+        proxmoxNode: pve01
+        proxmoxVMID: 100
+        proxmoxType: qemu
+        widget:
+          type: truenas
+          url: {{HOMEPAGE_VAR_TRUENAS_URL_HTTP}}
+          key: {{HOMEPAGE_VAR_TRUENAS_KEY}}
+          version: 2
+          nasType: scale
+          enablePools: true
+
+  - Development:
+    - Gitea:
+        icon: gitea.svg
+        description: Git Version Control
+        href: {{HOMEPAGE_VAR_GITEA_URL_HTTP}}
+        proxmoxNode: pve01
+        proxmoxVMID: 102
+        proxmoxType: lxc
+        widget:
+          type: gitea
+          url: {{HOMEPAGE_VAR_GITEA_URL_HTTP}}
+          key: {{HOMEPAGE_VAR_GITEA_KEY}}
+
+  - Networking:
+    - Xfinity Gateway:
+        icon: sh-xfinity-light.svg
+        description: Internet Service Provider
+        href: {{HOMEPAGE_VAR_XFINITY_URL_HTTP}}
+    - Tailscale:
+        icon: tailscale.svg
+        description: VPN
+        href: https://console.tailscale.com/admin/machines
+    - Caddy:
+        icon: caddy.svg
+        description: Reverse Proxy
+        proxmoxNode: pve01
+        proxmoxVMID: 250
+        proxmoxType: lxc
+        widget:
+          type: caddy
+          url: {{HOMEPAGE_VAR_CADDY_URL_HTTP}}
+
+  - Infrastructure:
+    - Proxmox Datacenter Manager:
+        icon: proxmox.svg
+        description: Datacenter Manger
+        href: {{HOMEPAGE_VAR_PDM_URL_HTTP}}
+    - Proxmox VE (pve01):
+        icon: proxmox.svg
+        description: Virtualization Environment
+        href: {{HOMEPAGE_VAR_PVE01_URL_HTTP}}
+        widget:
+          type: proxmox
+          url: {{HOMEPAGE_VAR_PVE01_URL_HTTP}}
+          username: {{HOMEPAGE_VAR_PVE01_TOKEN}}
+          password: {{HOMEPAGE_VAR_PVE01_SECRET}}
+          node: pve01
+    - Proxmox VE (pve02):
+        icon: proxmox.svg
+        description: Virtualization Environment
+        href: {{HOMEPAGE_VAR_PVE02_URL_HTTP}}
+        widget:
+          type: proxmox
+          url: {{HOMEPAGE_VAR_PVE02_URL_HTTP}}
+          username: {{HOMEPAGE_VAR_PVE02_TOKEN}}
+          password: {{HOMEPAGE_VAR_PVE02_SECRET}}
+          node: pve02
+    - Proxmox Backup Server (pbs01):
+        icon: proxmox-backup-server.svg
+        description: Backup Server
+        href: {{HOMEPAGE_VAR_PBS01_URL_HTTP}}
+        widget:
+          type: proxmoxbackupserver
+          url: {{HOMEPAGE_VAR_PBS01_URL_HTTP}}
+          username: {{HOMEPAGE_VAR_PBS01_TOKEN}}
+          password: {{HOMEPAGE_VAR_PBS01_SECRET}}
