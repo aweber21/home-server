@@ -24,16 +24,13 @@ layout:
     header: true
     style: column
     rows: 4
-  Administration:
-    header: false
-    style: row
-    Networking:
-      icon: mdi-lan.svg
-      header: true
-      style: row
-      columns: 1
-    Infrastructure:
-      icon: mdi-domain.svg
-      header: true
-      style: row
-      columns: 4
+  Networking:
+    icon: mdi-lan.svg
+    header: true
+    style: column
+    rows: 3
+  Infrastructure:
+    icon: mdi-domain.svg
+    header: true
+    style: column
+    rows: 4
