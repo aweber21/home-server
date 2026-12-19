@@ -83,6 +83,12 @@
 	}
 }
 
+# Actual Budget
+10.0.0.250:1106 {
+	tls internal
+	reverse_proxy http://10.0.0.106:5006
+}
+
 # Homepage
 10.0.0.250:1136 {
 	tls internal
