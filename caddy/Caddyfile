@@ -86,7 +86,7 @@
 # Homepage
 10.0.0.250:1136 {
 	tls internal
-	reverse_proxy http://10.0.0.136:3001
+	reverse_proxy http://10.0.0.136:3000
 }
 
 # Hermes
