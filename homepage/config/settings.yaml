@@ -4,33 +4,74 @@ theme: dark
 color: slate
 
 layout:
-  Home:
-    icon: mdi-home.svg
-    header: true
-    style: column
-    rows: 4
-  Security:
-    icon: mdi-security.svg
-    header: true
-    style: column
-    rows: 4
-  Media:
-    icon: mdi-file-document-multiple.svg
-    header: true
-    style: column
-    rows: 4
-  Development:
-    icon: mdi-code-braces.svg
-    header: true
-    style: column
-    rows: 4
-  Networking:
-    icon: mdi-lan.svg
-    header: true
-    style: column
-    rows: 3
-  Infrastructure:
-    icon: mdi-domain.svg
-    header: true
-    style: column
-    rows: 4
+  HTTPS:
+    tab: HTTPS
+    header: false
+    style: row
+    columns: 4
+    Home:
+      icon: mdi-home.svg
+      header: true
+      style: column
+      rows: 4
+    Security:
+      tab: HTTPS
+      icon: mdi-security.svg
+      header: true
+      style: column
+      rows: 4
+    Media:
+      icon: mdi-file-document-multiple.svg
+      header: true
+      style: column
+      rows: 4
+    Development:
+      icon: mdi-code-braces.svg
+      header: true
+      style: column
+      rows: 4
+    Networking:
+      icon: mdi-lan.svg
+      header: true
+      style: column
+      rows: 4
+    Infrastructure:
+      icon: mdi-domain.svg
+      header: true
+      style: column
+      rows: 4
+  HTTP:
+    tab: HTTP
+    header: false
+    style: row
+    columns: 4
+    Home:
+      icon: mdi-home.svg
+      header: true
+      style: column
+      rows: 4
+    Security:
+      icon: mdi-security.svg
+      header: true
+      style: column
+      rows: 4
+    Media:
+      icon: mdi-file-document-multiple.svg
+      header: true
+      style: column
+      rows: 4
+    Development:
+      icon: mdi-code-braces.svg
+      header: true
+      style: column
+      rows: 4
+    Networking:
+      icon: mdi-lan.svg
+      header: true
+      style: column
+      rows: 4
+    Infrastructure:
+      icon: mdi-domain.svg
+      header: true
+      style: column
+      rows: 4
