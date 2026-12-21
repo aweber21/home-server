@@ -7,7 +7,7 @@
 # Schema version of this file. The installers copy it to seed config.yaml, and
 # `hermes update` uses it to know which one-time migrations the file already
 # has. Hermes manages it: do not copy it into another config.
-_config_version: 57
+_config_version: 60
 
 # =============================================================================
 # Database Configuration
@@ -1860,6 +1860,7 @@ stt:
     language: ""               # blank = inherit stt.language; set "en", "es", "fr", etc. to force
     timeout: 60                # request timeout in seconds; increase for self-hosted model cold starts
     max_retries: 1             # OpenAI SDK transport retries; set 0 to disable
+  provider: local
   # mistral:
   #   model: "voxtral-mini-latest"  # voxtral-mini-latest | voxtral-mini-2602
   # xai:
@@ -2451,6 +2452,12 @@ dashboard:
   basic_auth:
     username: HERMES_DASHBOARD_BASIC_AUTH_USERNAME
     password: HERMES_DASHBOARD_BASIC_AUTH_PASSWORD
+voice:
+  voice_chat_mode: chained
+  auto_tts: true
+tts:
+  edge:
+    voice: en-US-AndrewNeural
 
 
 # =============================================================================
