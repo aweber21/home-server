@@ -1,7 +1,7 @@
 {
   "catalog_name": "hermes-mobile-app-connector",
   "repo": "https://github.com/NousResearch/hermes-official-plugins",
-  "sha": "49283ed8d9b2e96918cc732e631fa49234dfacbb",
+  "sha": "104633dfa7e0f3a8e9fe20462ddc7dd3f16c0060",
   "tier": "official",
-  "installed_at": "2026-12-08T22:57:49Z"
+  "installed_at": "2026-12-20T01:09:03Z"
 }
