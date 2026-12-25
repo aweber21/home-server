@@ -1,5 +1,1 @@
-No TTS engine installed in this environment - only system bell (\a) works for audio output. Checked: pyttsx3, espeak, festival, aplay, sounddevice all unavailable.
-§
-ffmpeg available at /home/hermes_admin/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg for audio conversion (tested converting m4a to wav).
-§
-Google Speech Recognition via speech_recognition package can transcribe audio files. Tested with voice-message-5A016D66-DB06-449B-856F-1A922EE35150.m4a - transcribed as 'hey can you hear me now'.
+User is a software engineer (C++/Python) with Proxmox home lab running TrueNAS, Proxmox Backup Server, Proxmox Datacenter Manager, Gitea, Vaultwarden, Actual Budget, Tailscale, and Frigate. Switching laptop to Omarchy. Biggest frustrations: perfectionism/decision paralysis, documentation as chore. Wants to automate: Proxmox container setup (admin user, updates, Docker), Git config copying. Documentation format: Markdown in Gitea, copy-paste heavy. Plans: skylight calendar clone on Raspberry Pi 4.
