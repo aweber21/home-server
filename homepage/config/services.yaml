@@ -21,6 +21,13 @@
         proxmoxNode: pve01
         proxmoxVMID: 106
         proxmoxType: lxc
+    - LubeLogger:
+        icon: lubelogger.webp
+        description: Vehicle Manager
+        href: {{HOMEPAGE_VAR_LUBELOGGER_URL_HTTPS}}
+        proxmoxNode: pve01
+        proxmoxVMID: 107
+        proxmoxType: lxc
     - Hermes:
         icon: sh-hermes-agent.svg
         description: AI Agent
@@ -148,6 +155,13 @@
         href: {{HOMEPAGE_VAR_ACTUAL_URL_HTTP}}
         proxmoxNode: pve01
         proxmoxVMID: 106
+        proxmoxType: lxc
+    - LubeLogger:
+        icon: lubelogger.webp
+        description: Vehicle Manager
+        href: {{HOMEPAGE_VAR_LUBELOGGER_URL_HTTP}}
+        proxmoxNode: pve01
+        proxmoxVMID: 107
         proxmoxType: lxc
     - Hermes:
         icon: sh-hermes-agent.svg
