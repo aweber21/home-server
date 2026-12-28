@@ -89,6 +89,12 @@
 	reverse_proxy http://10.0.0.106:5006
 }
 
+# LubeLogger
+10.0.0.250:1107 {
+	tls internal
+	reverse_proxy http://10.0.0.107:8080
+}
+
 # Homepage
 10.0.0.250:1136 {
 	tls internal
