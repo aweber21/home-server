@@ -3,18 +3,6 @@ version: 0.18-0
 mqtt:
   enabled: false
 
-detect:
-  enabled: false
-  # Reolink cameras have a substream of 640x480 at 10 fps
-  width: 640
-  height: 480
-  fps: 10
-
-detectors:
-  ov:
-    type: openvino
-    device: GPU
-
 model:
   model_type: yolo-generic
   width: 320
@@ -24,8 +12,51 @@ model:
   path: /config/model_cache/yolov9-s-320.onnx
   labelmap_path: /labelmap/coco-80.txt
 
+detectors:
+  ov:
+    type: openvino
+    device: GPU
+
+detect:
+  enabled: true
+  # Reolink cameras have a substream of 640x480 at 10 fps
+  width: 640
+  height: 480
+  fps: 10
+
+objects:
+  track:
+    - person
+    - car
+    - dog
+
 record:
-  enabled: false
+  enabled: true
+  # No continuous recordings
+  continuous:
+    days: 0
+  # No general motion recordings
+  motion:
+    days: 0
+  # Retain footage around tracked-object events
+  detections:
+    pre_capture: 10
+    post_capture: 10
+    retain:
+      days: 2
+      mode: all
+  # Retain footage around alert events
+  alerts:
+    pre_capture: 10
+    post_capture: 10
+    retain:
+      days: 2
+      mode: all
+
+snapshots:
+  enabled: true
+  retain:
+    default: 2
 
 ffmpeg:
   # Since Reolink cameras are going through go2rtc, use restream preset
@@ -37,19 +68,18 @@ go2rtc:
   # Required for two-way talk
   webrtc:
     candidates:
-      - localhost:8555
+      - "{FRIGATE_IP}:8555"
   streams:
     doorbell:
-      # Use the SUB stream instead of Main for the Doorbell due to wireless access point location. This will change when it moves in the future.
-      - "ffmpeg:http://{FRIGATE_IP_DOORBELL}/flv?port=1935&app=bcs&stream=channel0_sub.bcs&user={FRIGATE_REOLINK_USERNAME}&password={FRIGATE_REOLINK_PASSWORD}#video=copy#audio=copy#audio=opus"
+      - "ffmpeg:http://{FRIGATE_IP_DOORBELL}/flv?port=1935&app=bcs&stream=channel0_main.bcs&user={FRIGATE_REOLINK_USERNAME}&password={FRIGATE_REOLINK_PASSWORD}#video=copy#audio=copy#audio=opus"
       - "rtsp://{FRIGATE_REOLINK_USERNAME}:{FRIGATE_REOLINK_PASSWORD}@{FRIGATE_IP_DOORBELL}/Preview_01_sub"
     doorbell_sub:
-      - "ffmpeg:http://{FRIGATE_IP_DOORBELL}/flv?port=1935&app=bcs&stream=channel0_sub.bcs&user={FRIGATE_REOLINK_USERNAME}&password={FRIGATE_REOLINK_PASSWORD}#video=copy#audio=copy#audio=opus"
+      - "ffmpeg:http://{FRIGATE_IP_DOORBELL}/flv?port=1935&app=bcs&stream=channel0_ext.bcs&user={FRIGATE_REOLINK_USERNAME}&password={FRIGATE_REOLINK_PASSWORD}"
       - "rtsp://{FRIGATE_REOLINK_USERNAME}:{FRIGATE_REOLINK_PASSWORD}@{FRIGATE_IP_DOORBELL}/Preview_01_sub"
     driveway:
       - "ffmpeg:http://{FRIGATE_IP_DRIVEWAY}/flv?port=1935&app=bcs&stream=channel0_main.bcs&user={FRIGATE_REOLINK_USERNAME}&password={FRIGATE_REOLINK_PASSWORD}#video=copy#audio=copy#audio=opus"
     driveway_sub:
-      - "ffmpeg:http://{FRIGATE_IP_DRIVEWAY}/flv?port=1935&app=bcs&stream=channel0_sub.bcs&user={FRIGATE_REOLINK_USERNAME}&password={FRIGATE_REOLINK_PASSWORD}#video=copy#audio=copy#audio=opus"
+      - "ffmpeg:http://{FRIGATE_IP_DRIVEWAY}/flv?port=1935&app=bcs&stream=channel0_ext.bcs&user={FRIGATE_REOLINK_USERNAME}&password={FRIGATE_REOLINK_PASSWORD}#video=copy#audio=copy#audio=opus"
 
 cameras:
   doorbell:
