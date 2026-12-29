@@ -68,18 +68,18 @@ go2rtc:
   # Required for two-way talk
   webrtc:
     candidates:
-      - "{FRIGATE_IP}:8555"
+      - '{FRIGATE_IP}:8555'
   streams:
     doorbell:
-      - "ffmpeg:http://{FRIGATE_IP_DOORBELL}/flv?port=1935&app=bcs&stream=channel0_main.bcs&user={FRIGATE_REOLINK_USERNAME}&password={FRIGATE_REOLINK_PASSWORD}#video=copy#audio=copy#audio=opus"
-      - "rtsp://{FRIGATE_REOLINK_USERNAME}:{FRIGATE_REOLINK_PASSWORD}@{FRIGATE_IP_DOORBELL}/Preview_01_sub"
+      - ffmpeg:http://{FRIGATE_IP_DOORBELL}/flv?port=1935&app=bcs&stream=channel0_main.bcs&user={FRIGATE_REOLINK_USERNAME}&password={FRIGATE_REOLINK_PASSWORD}#video=copy#audio=copy#audio=opus
+      - rtsp://{FRIGATE_REOLINK_USERNAME}:{FRIGATE_REOLINK_PASSWORD}@{FRIGATE_IP_DOORBELL}/Preview_01_sub
     doorbell_sub:
-      - "ffmpeg:http://{FRIGATE_IP_DOORBELL}/flv?port=1935&app=bcs&stream=channel0_ext.bcs&user={FRIGATE_REOLINK_USERNAME}&password={FRIGATE_REOLINK_PASSWORD}"
-      - "rtsp://{FRIGATE_REOLINK_USERNAME}:{FRIGATE_REOLINK_PASSWORD}@{FRIGATE_IP_DOORBELL}/Preview_01_sub"
+      - ffmpeg:http://{FRIGATE_IP_DOORBELL}/flv?port=1935&app=bcs&stream=channel0_ext.bcs&user={FRIGATE_REOLINK_USERNAME}&password={FRIGATE_REOLINK_PASSWORD}
+      - rtsp://{FRIGATE_REOLINK_USERNAME}:{FRIGATE_REOLINK_PASSWORD}@{FRIGATE_IP_DOORBELL}/Preview_01_sub
     driveway:
-      - "ffmpeg:http://{FRIGATE_IP_DRIVEWAY}/flv?port=1935&app=bcs&stream=channel0_main.bcs&user={FRIGATE_REOLINK_USERNAME}&password={FRIGATE_REOLINK_PASSWORD}#video=copy#audio=copy#audio=opus"
+      - ffmpeg:http://{FRIGATE_IP_DRIVEWAY}/flv?port=1935&app=bcs&stream=channel0_main.bcs&user={FRIGATE_REOLINK_USERNAME}&password={FRIGATE_REOLINK_PASSWORD}#video=copy#audio=copy#audio=opus
     driveway_sub:
-      - "ffmpeg:http://{FRIGATE_IP_DRIVEWAY}/flv?port=1935&app=bcs&stream=channel0_ext.bcs&user={FRIGATE_REOLINK_USERNAME}&password={FRIGATE_REOLINK_PASSWORD}#video=copy#audio=copy#audio=opus"
+      - ffmpeg:http://{FRIGATE_IP_DRIVEWAY}/flv?port=1935&app=bcs&stream=channel0_ext.bcs&user={FRIGATE_REOLINK_USERNAME}&password={FRIGATE_REOLINK_PASSWORD}#video=copy#audio=copy#audio=opus
 
 cameras:
   doorbell:
@@ -92,6 +92,20 @@ cameras:
         - path: rtsp://localhost:8554/doorbell_sub
           roles:
             - detect
+    objects:
+      filters:
+        car:
+          mask:
+            street_left:
+              friendly_name: Street Left
+              enabled: true
+              coordinates: 
+                0,0.556,0.156,0.566,0.159,0.364,0.178,0.186,0.201,0.086,0.219,0,0.001,0.002
+            street_right:
+              friendly_name: Street Right
+              enabled: true
+              coordinates: 
+                0.336,0.57,0.538,0.561,0.711,0.538,0.71,0.396,0.7,0.243,0.684,0.177,0.626,0.112,0.565,0.074,0.508,0.061,0.454,0.067,0.367,0.101,0.35,0.173,0.342,0.264,0.337,0.413
   driveway:
     enabled: true
     ffmpeg:
@@ -102,3 +116,12 @@ cameras:
         - path: rtsp://localhost:8554/driveway_sub
           roles:
             - detect
+    objects:
+      filters:
+        car:
+          mask:
+            street:
+              friendly_name: Street
+              enabled: true
+              coordinates: 
+                0,0.312,0.245,0.193,0.461,0.125,0.676,0.083,0.812,0.084,0.905,0.107,0.937,0.066,0.835,0.002,0.001,0.003
