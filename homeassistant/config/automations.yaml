@@ -1,1 +1,81 @@
-[]
+- id: '1798657769474'
+  alias: Doorbell Pressed
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - binary_sensor.front_door_doorbell_visitor
+    to:
+    - 'on'
+  conditions: []
+  actions:
+  - action: notify.all_phones
+    metadata: {}
+    data:
+      message: Someone rang the doorbell
+      title: Front Door
+  mode: single
+- id: '1798658841668'
+  alias: Front Door Unlocked
+  description: ''
+  triggers:
+  - trigger: lock.unlocked
+    target:
+      entity_id: lock.front_door_schlage_encode_deadbolt
+    options:
+      behavior: each
+      for: 00:00:00
+  conditions:
+  - condition: state
+    entity_id: zone.home
+    state:
+    - '0'
+    attribute: persons
+    enabled: true
+  actions:
+  - action: notify.all_phones
+    metadata: {}
+    data:
+      message: Someone unlocked the front door
+      title: Front Door
+  mode: single
+- id: '1798658931914'
+  alias: Front Door Locked
+  description: ''
+  triggers:
+  - trigger: lock.locked
+    target:
+      entity_id: lock.front_door_schlage_encode_deadbolt
+    options:
+      behavior: each
+      for: 00:00:00
+  conditions:
+  - condition: state
+    entity_id: zone.home
+    state:
+    - '0'
+    attribute: persons
+    enabled: true
+  actions:
+  - action: notify.all_phones
+    metadata: {}
+    data:
+      message: Someone locked the front door
+      title: Front Door
+  mode: single
+- id: '1798660004895'
+  alias: Frigate Notification
+  description: ''
+  use_blueprint:
+    path: SgtBatten/Stable.yaml
+    input:
+      camera:
+      - camera.front_door_doorbell
+      - camera.side_yard_east_driveway
+      notify_group: all_phones
+      notify_device: cfa1b740369203aa0ac505755aa18907
+      tap_action: ''
+      button_1: Open Frigate
+      url_1: https://10.0.0.250:2100
+      button_2: ''
+      button_3: ''

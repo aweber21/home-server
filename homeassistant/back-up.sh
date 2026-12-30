@@ -17,7 +17,7 @@ DESTINATION_DIRECTORY=$REPOSITORY_DIRECTORY/homeassistant
 
 # Back Up Configuration Files
 mkdir -p $DESTINATION_DIRECTORY/config
-cp -r $SOURCE_DIRECTORY/config/!(.*|*.db*|*.log*|*www*|secrets.yaml) $DESTINATION_DIRECTORY/config
+cp -r $SOURCE_DIRECTORY/config/!(.*|*.db*|*.log*|*www*|*custom_components*|secrets.yaml) $DESTINATION_DIRECTORY/config
 
 # Back Up HACS Configuration Files
 mkdir -p $DESTINATION_DIRECTORY/config/www

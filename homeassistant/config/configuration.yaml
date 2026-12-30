@@ -11,3 +11,9 @@ frontend:
 automation: !include automations.yaml
 script: !include scripts.yaml
 scene: !include scenes.yaml
+
+notify:
+  - name: all_phones
+    platform: group
+    services:
+      - service: mobile_app_andrews_iphone_15_plus 
