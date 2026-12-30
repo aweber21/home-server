@@ -1,7 +1,10 @@
 version: 0.18-0
 
 mqtt:
-  enabled: false
+  enabled: true
+  host: '{FRIGATE_MQTT_IP}'
+  user: '{FRIGATE_MQTT_USERNAME}'
+  password: '{FRIGATE_MQTT_PASSWORD}'
 
 model:
   model_type: yolo-generic

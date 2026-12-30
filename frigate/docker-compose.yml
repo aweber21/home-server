@@ -15,12 +15,16 @@ services:
         tmpfs:
           size: 1000000000
     ports:
-      - "8971:8971"
+      - "8971:8971" # Web Access
+      - "5000:5000" # API
       - "8554:8554" # RTSP feeds
       - "8555:8555/tcp" # WebRTC over tcp
       - "8555:8555/udp" # WebRTC over udp
     environment:
       FRIGATE_IP: ${FRIGATE_IP}
+      FRIGATE_MQTT_IP: ${FRIGATE_MQTT_IP}
+      FRIGATE_MQTT_USERNAME: ${FRIGATE_MQTT_USERNAME}
+      FRIGATE_MQTT_PASSWORD: ${FRIGATE_MQTT_PASSWORD}
       FRIGATE_REOLINK_USERNAME: ${FRIGATE_REOLINK_USERNAME}
       FRIGATE_REOLINK_PASSWORD: ${FRIGATE_REOLINK_PASSWORD}
       FRIGATE_IP_DOORBELL: ${FRIGATE_IP_DOORBELL}
