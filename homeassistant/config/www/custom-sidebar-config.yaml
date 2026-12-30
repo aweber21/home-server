@@ -13,6 +13,7 @@ order:
     divider: true
     hide: false
   - item: Built-In
+    hide: false
     new_item: true
     section_header: true
   - item: Overview
@@ -29,23 +30,33 @@ order:
     hide: false
   - item: Maintenance
     hide: false
+  - item: Admin
+    hide: true
+    new_item: true
+    section_header: true
   - item: Activity
     hide: true
   - item: History
     hide: true
   - item: Media
     hide: true
+  - item: Beacon
+    hide: true
 
 exceptions:
-  - user: homeassistant_admin
+  - is_admin: true
     extend_from: base
     order:
+      - item: Admin
+        new_item: true
+        section_header: true
+        hide: false
       - item: Activity
         hide: false
-        bottom: true
       - item: History
         hide: false
-        bottom: true
+      - item: Beacon
+        hide: false
       - item: Terminal
         hide: false
         bottom: true
